@@ -1,0 +1,55 @@
+# Project History
+
+## The Beginning — May 2025
+
+The project started in **May 2025** out of a practical problem: while working on IB Chemistry coursework, there were a lot of small but tedious calculations — mole conversions, empirical formulas, percent compositions — that took time to do by hand and were easy to mess up.
+
+The idea was simple: instead of just looking up how to do the calculations, build a tool that does them. Learning by building.
+
+The first modules written were the most fundamental ones — **mole conversions** and **empirical formula** — because those came up the most often. Each module was written as a standalone Python script with a simple text menu, which made it easy to test and run without needing anything else installed.
+
+---
+
+## Growing the Module Set — Mid 2025
+
+Over the following months, modules were added one by one as new topics came up in class or in practice problems:
+
+- **Equation Balancer** — using `sympy`'s linear algebra to solve balancing as a null-space problem, rather than doing it by trial and error
+- **Limiting Reactant** — finds which reactant runs out first and calculates theoretical yield and leftover amounts
+- **Percent Composition** — full formula parser that handles nested parentheses, brackets, and hydrates (e.g. `CuSO4·5H2O`)
+- **Oxidation Numbers** — rule-based solver that applies IB oxidation rules in priority order and algebraically solves for the one unknown element
+- **Atom Economy** — a green chemistry metric that measures how much of the reactant mass ends up in the desired product
+- **Ionic Bonding** — classifies bonds based on electronegativity difference and writes ionic formulas
+- **Percentage Yield** — solves for any of the three yield values given the other two
+
+Each module was built as a self-contained `.py` file that could be called from the main menu, making it easy to add new ones without touching anything that already worked.
+
+---
+
+## The Main Menu — `main.py`
+
+As the number of modules grew, a central `main.py` was written to tie everything together. Each module is **lazy-loaded** — it only gets imported when selected from the menu. This keeps startup fast and means a broken or missing module doesn't crash the whole program.
+
+---
+
+## The Web UI — Late 2025
+
+In late 2025, work began on a **real user interface**. The goal was to move away from the command line and make the calculator accessible in a browser, without having to rewrite any of the calculation logic.
+
+The solution was a **Flask backend** (`ui_interface/app.py`) that exposes each module as a REST API endpoint, paired with a single `index.html` front-end. All 11 modules are available through the web interface.
+
+There is also an early-stage **C-based UI** (`modules/user interface/`) being developed in parallel as a lower-level interface experiment.
+
+---
+
+## Current State — 2026
+
+| Layer | Status |
+|-------|--------|
+| All 11 calculation modules | Complete |
+| CLI (`main.py`) | Complete |
+| Flask web UI | Working — all 11 modules connected |
+| C UI | In development |
+| Tests | Basic test file in place |
+
+The project is ongoing. Future directions include adding a hardware component, improving the web UI, and expanding test coverage.

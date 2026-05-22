@@ -1,2 +1,45 @@
-Welcome to the chem-calculator wiki!
-dfghjk
+# Chemistry Calculator — Wiki
+
+Welcome to the wiki for the **IB Chemistry Calculator**, a personal project by Felipe "Pipe" Fonseca. This calculator covers the core quantitative topics in IB Chemistry through both a command-line interface and a browser-based web UI.
+
+---
+
+## Modules
+
+| # | Module | Wiki Page |
+|---|--------|-----------|
+| 1 | Mole Conversions | [[Module-Mole-Conversions]] |
+| 2 | Empirical Formula Calculator | [[Module-Empirical-Formula]] |
+| 3 | Equation Balancer | [[Module-Equation-Balancer]] |
+| 4 | Limiting Reactant Calculator | [[Module-Limiting-Reactant]] |
+| 5 | Percent Composition Calculator | [[Module-Percent-Composition]] |
+| 6 | Volume ↔ Mass Conversions | [[Module-Volume-Mass-Conversions]] |
+| 7 | Oxidation Number Calculator | [[Module-Oxidation-Numbers]] |
+| 8 | Atom Economy Calculator | [[Module-Atom-Economy]] |
+| 9 | Ionic Bonding Calculator | [[Module-Ionic-Bonding]] |
+| 10 | Percentage Yield Calculator | [[Module-Percentage-Yield]] |
+| 11 | Periodic Table | [[Module-Periodic-Table]] |
+
+---
+
+## Other Pages
+
+- [[Project-History]] — How and why this project started, and where it's going
+- [[Web-UI]] — The Flask-based browser interface
+
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/kubinokitsune/chem-calculator.git
+cd chem-calculator/modules/chemistry-calculator
+pip install -r requirements.txt
+
+# CLI
+python main.py
+
+# Web UI
+python ui_interface/app.py
+# then open http://localhost:5000
+```
