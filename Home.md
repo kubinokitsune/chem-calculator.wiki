@@ -19,6 +19,8 @@ Welcome to the wiki for the **IB Chemistry Calculator**, a personal project by F
 | 9 | Ionic Bonding Calculator | [[Module-Ionic-Bonding]] |
 | 10 | Percentage Yield Calculator | [[Module-Percentage-Yield]] |
 | 11 | Periodic Table | [[Module-Periodic-Table]] |
+| 12 | Gas Laws Calculator | [[Module-Gas-Laws]] |
+| 13 | Acid-Base Chemistry Calculator | [[Module-Acid-Base]] |
 
 ---
 
@@ -26,6 +28,7 @@ Welcome to the wiki for the **IB Chemistry Calculator**, a personal project by F
 
 - [[Project-History]] — How and why this project started, and where it's going
 - [[Web-UI]] — The Flask-based browser interface
+- [[Diagnostics]] — The automated test suite
 
 ---
 
@@ -42,4 +45,7 @@ python main.py
 # Web UI
 python ui_interface/app.py
 # then open http://localhost:5000
+
+# Run all tests
+python run_diagnostics.py
 ```

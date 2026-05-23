@@ -36,9 +36,21 @@ As the number of modules grew, a central `main.py` was written to tie everything
 
 In late 2025, work began on a **real user interface**. The goal was to move away from the command line and make the calculator accessible in a browser, without having to rewrite any of the calculation logic.
 
-The solution was a **Flask backend** (`ui_interface/app.py`) that exposes each module as a REST API endpoint, paired with a single `index.html` front-end. All 11 modules are available through the web interface.
+The solution was a **Flask backend** (`ui_interface/app.py`) that exposes each module as a REST API endpoint, paired with a single `index.html` front-end. All 11 modules available at the time were wired up through the web interface.
 
 There is also an early-stage **C-based UI** (`modules/user interface/`) being developed in parallel as a lower-level interface experiment.
+
+---
+
+## New Modules — 2026
+
+Two major new modules were added, expanding the calculator from 11 to 13 topics:
+
+- **[[Module-Gas-Laws]]** — covers the ideal gas law (PV = nRT), combined gas law, molar volume, Graham's law of effusion, and Dalton's law of partial pressures. Solves for any unknown variable given the others.
+
+- **[[Module-Acid-Base]]** — the most complex module to date. Covers pH/pOH/[H⁺]/[OH⁻] interconversion, strong and weak acid/base pH calculation (with quadratic fallback when the 5% approximation fails), Ka/Kb/pKa/pKb conversions, buffer pH using Henderson-Hasselbalch, an acid/base identifier, and a titration calculator.
+
+Alongside these, a rigorous **[[Diagnostics|automated diagnostic suite]]** (`run_diagnostics.py`) was written. It tests every function across all modules — over 90 individual test cases — with no user input required.
 
 ---
 
@@ -46,10 +58,11 @@ There is also an early-stage **C-based UI** (`modules/user interface/`) being de
 
 | Layer | Status |
 |-------|--------|
-| All 11 calculation modules | Complete |
-| CLI (`main.py`) | Complete |
-| Flask web UI | Working — all 11 modules connected |
+| 13 calculation modules | Complete |
+| CLI (`main.py`) | Complete — options 1–13 |
+| Flask web UI | Working — original 11 modules connected |
+| Gas Laws + Acid-Base web routes | Not yet added to web UI |
+| Diagnostic suite | Complete — automated, covers all modules |
 | C UI | In development |
-| Tests | Basic test file in place |
 
-The project is ongoing. Future directions include adding a hardware component, improving the web UI, and expanding test coverage.
+The project is ongoing. Next priorities are wiring the two new modules into the web UI and expanding the C interface.
