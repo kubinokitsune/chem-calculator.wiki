@@ -54,15 +54,31 @@ Alongside these, a rigorous **[[Diagnostics|automated diagnostic suite]]** (`run
 
 ---
 
+## Expanding to 17 Modules — 2026
+
+Four advanced modules were added, taking the calculator from 13 to **17 topics** and covering the full depth of IB Chemistry SL/HL:
+
+- **[[Module-Thermodynamics]]** — calorimetry (q = mcΔT, solve any variable), Hess's Law, bond enthalpy (with a built-in IB table of 34 bond types), standard enthalpy of reaction from formation enthalpies, and Gibbs free energy (ΔG = ΔH − TΔS) with qualitative spontaneity analysis.
+
+- **[[Module-ICE-Solver]]** — an ICE (Initial-Change-Equilibrium) table builder that uses a bisection method to solve for x when the quadratic approximation is insufficient, plus a Kc ↔ Kp converter, a Q vs K comparison tool, and a Le Chatelier's principle predictor covering all four disturbance types (concentration, pressure, temperature, catalyst).
+
+- **[[Module-Electrochemistry]]** — standard cell potential (E°cell = E°cathode − E°anode), Gibbs energy from cell potential (ΔG° = −nFE°), Faraday's law electrolysis calculations (mass, current, time), the Nernst equation for non-standard conditions, and a spontaneity/cell-type checker. Draws on a built-in table of 21 standard reduction potentials.
+
+- **[[Module-Kinetics]]** — rate law determination from initial rates (log method), the Arrhenius equation (solve for Ea or k₂), first-order half-life (t½ = ln 2 / k), integrated rate laws for 0th, 1st, and 2nd order reactions (solve for [A]t or t), and automatic rate constant units from reaction order.
+
+A shared **`constants.py`** module was also introduced to centralise physical constants (R, F, Avogadro, etc.), reduction potentials, and bond enthalpies so every module reads from the same source.
+
+---
+
 ## Current State — 2026
 
 | Layer | Status |
 |-------|--------|
-| 13 calculation modules | Complete |
-| CLI (`main.py`) | Complete — options 1–13 |
+| 17 calculation modules | Complete |
+| CLI (`main.py`) | Complete — options 1–17 |
 | Flask web UI | Working — original 11 modules connected |
-| Gas Laws + Acid-Base web routes | Not yet added to web UI |
+| Newer modules (12–17) web routes | Not yet added to web UI |
 | Diagnostic suite | Complete — automated, covers all modules |
 | C UI | In development |
 
-The project is ongoing. Next priorities are wiring the two new modules into the web UI and expanding the C interface.
+The project is ongoing. Next priorities are wiring the newer modules into the web UI and expanding the C interface.

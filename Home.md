@@ -21,6 +21,10 @@ Welcome to the wiki for the **IB Chemistry Calculator**, a personal project by F
 | 11 | Periodic Table | [[Module-Periodic-Table]] |
 | 12 | Gas Laws Calculator | [[Module-Gas-Laws]] |
 | 13 | Acid-Base Chemistry Calculator | [[Module-Acid-Base]] |
+| 14 | Thermodynamics | [[Module-Thermodynamics]] |
+| 15 | Equilibrium & ICE Table Solver | [[Module-ICE-Solver]] |
+| 16 | Electrochemistry | [[Module-Electrochemistry]] |
+| 17 | Kinetics | [[Module-Kinetics]] |
 
 ---
 
