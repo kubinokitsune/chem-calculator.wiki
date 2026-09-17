@@ -1,52 +1,74 @@
 # Module: Limiting Reactant Calculator
 
-**File:** `modules/chemistry-calculator/limiting_reactant.py`
+**File:** `modules/chemistry-calculator/limiting_reactant.py`  
+**Function:** `calculate_limiting_reactant(reactants, amounts, products, r_coeffs=None, p_coeffs=None, unit="mol")`
 
 ---
 
 ## What It Does
 
-Given a balanced chemical equation and the starting moles of each reactant, determines:
+Given the reactants, products and the amount of each reactant (**in moles or grams**), it finds:
 
-- Which reactant is the **limiting reactant** (the one that runs out first)
-- How many moles of each reactant are **left over** after the reaction
-- The **theoretical yield** (moles) of each product
+- the **limiting reactant** (both are listed if the amounts are in the exact ratio)
+- how much of each reactant is **left over** (mol and g)
+- the **theoretical yield** of every product (mol and g)
+
+Leave **all** coefficients blank and the equation is balanced automatically (ions such as `Fe^3+` work too).
 
 ---
 
 ## How It Works
 
-1. For each reactant, compute the **mole ratio**: `available moles ÷ stoichiometric coefficient`
-2. The reactant with the **smallest mole ratio** is the limiting reactant
-3. Use that ratio to calculate how much of each reactant is consumed, and how much of each product forms
+1. Balance the equation (or use the coefficients you typed)
+2. If amounts are in grams: `n = m / M`
+3. For each reactant: `ratio = moles ÷ coefficient`
+4. Smallest ratio → limiting reactant
+5. Used = coefficient × smallest ratio; leftover = available − used (exactly 0 for the limiting one)
+6. Product moles = coefficient × smallest ratio; grams = moles × M
 
 ---
 
 ## Example
 
-**Reaction: 2 H₂ + O₂ → 2 H₂O**  
-Starting amounts: 3 mol H₂, 2 mol O₂
+**4.0 g H₂ + 16.0 g O₂ → H₂O** (coefficients left blank)
 
 ```
-Mole ratios:
-  H₂: 3 / 2 = 1.5
-  O₂: 2 / 1 = 2.0
-
-Limiting Reactant: H2
-
-Leftover Reactants:
-  H2: 0.00 mol remaining
-  O2: 0.50 mol remaining
-
-Theoretical Yield of Products:
-  H2O: 3.00 mol
+Equation: 2H2 + O2 → 2H2O  (balanced automatically)
+Convert masses to moles (n = m / M):
+  H2: 4 g ÷ 2.016 g/mol = 1.984 mol
+  O2: 16 g ÷ 31.998 g/mol = 0.5 mol
+Mole ratios (moles ÷ coefficient):
+  H2: 1.984 ÷ 2 = 0.9921
+  O2: 0.5 ÷ 1 = 0.5
+Smallest ratio → limiting reactant: O2
+Left over:          H2: 0.9841 mol (1.984 g)
+Theoretical yield:  H2O: 1 mol (18.02 g)
 ```
 
 ---
 
-## Notes
+## Safety checks
 
-- You enter reactant and product names, their stoichiometric coefficients, and the available moles of each reactant.
-- The module only works in **moles** — convert from grams first using the [[Module-Mole-Conversions]] module if needed.
-- Theoretical yield is given in moles; to convert to grams multiply by molar mass.
-- See [[Module-Percentage-Yield]] to go from theoretical yield to actual/percent yield.
+Masses are only calculated when **every name is a real formula and the equation balances by atoms and charge** with the coefficients given:
+
+| Situation | Moles mode | Grams mode |
+|-----------|-----------|------------|
+| Placeholder names (`A`, `B`, `Qa`) | Mole answers only (`B`/`C` are *not* treated as boron/carbon); warning if some names are formulas and some aren't | Refused |
+| A wrong coefficient (e.g. `H2 + O2 -> H2O`) | Mole answers for the coefficients given, masses hidden, warning like *"O: 2 on the left, 1 on the right"* | Refused |
+| Some coefficients blank, others filled | Refused | Refused |
+| Negative / NaN / text amounts, zero coefficients | Refused | Refused |
+
+---
+
+## Using it
+
+- **CLI:** enter formulas, press Enter at each coefficient for auto-balance, then choose `m`oles or `g`rams.
+- **Web UI:** *Amounts in* dropdown (mol / g); coefficient boxes show *auto* when blank.
+
+---
+
+## Tests
+
+`test_files/stress_new_features.py` sections C1–C4: hand-worked IB problems, ~15 000 random property checks (mass conservation, scaling, g ↔ mol agreement, excess reactant doesn't change the yield, near-ties), and every possible single wrong coefficient across 22 equations.
+
+See also [[Module-Percentage-Yield]] and [[Module-Equation-Balancer]].

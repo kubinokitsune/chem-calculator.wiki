@@ -55,7 +55,7 @@ The calculator includes a built-in table of **34 common bond types** (H–H, C�
 | H–Cl | 431 | N–O | 201 |
 | H–F | 562 | N=O | 587 |
 
-*(Full table of 34 bonds is in `constants.py`)*
+*(The table used by the calculator is `BOND_ENTHALPIES` in `thermodynamics.py`; values match the IB data booklet, e.g. CH₄ combustion gives the standard −808 kJ. Lookups work in either order and any case: `H-O`, `o-h`, `cl-cl`.)*
 
 ---
 
@@ -76,7 +76,13 @@ Solves for any of the three variables given the other two:
 | `T` | Temperature (K) |
 | `ΔS` | Entropy change (J/mol·K) — divided by 1000 internally |
 
-Also gives a **qualitative spontaneity analysis**:
+Also gives a **qualitative spontaneity analysis** (below).
+
+**ΔG° and K (HL):** `gibbs_from_K(K, T)` uses ΔG° = −RT ln K, and `K_from_gibbs(ΔG°, T)` goes the other way (e.g. K = 1.00 × 10³ at 298 K → ΔG° = −17.1 kJ mol⁻¹).
+
+**Web UI:** enter ΔS in **J K⁻¹ mol⁻¹** as given in IB questions (e.g. −199); the working shows the ÷ 1000 step.
+
+Qualitative spontaneity analysis:
 
 | ΔH | ΔS | Spontaneity |
 |----|----|-------------|
@@ -91,7 +97,7 @@ Also gives a **qualitative spontaneity analysis**:
 
 - Bond enthalpy calculations give **estimates** only — they use average bond energies, not exact values for a specific molecule.
 - ΔG uses T in **Kelvin** and ΔS in **J/mol·K** (the calculator converts automatically).
-- All constants (R, specific heats, bond enthalpies) are drawn from `constants.py`.
+- R comes from `constants.py`; bond enthalpies and specific heats are tables in `thermodynamics.py`.
 
 ---
 

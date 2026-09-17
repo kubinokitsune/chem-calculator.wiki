@@ -118,5 +118,6 @@ Three calculations:
 ## Notes
 
 - All calculations assume **25°C** (Kw = 1.0×10⁻¹⁴). At other temperatures Kw changes.
+- The identifier accepts lower-case formulas (`hno3`), recognises carboxylic acids (CH₃COOH is an acid, not a base) and common weak bases (NH₃, amines).
 - The weak acid/base solver handles most IB-level problems. For polyprotic acids (H₂SO₄ second dissociation, H₃PO₄, etc.), only the first dissociation is modelled.
 - The Acid-Base module does not yet have a web UI route — it is CLI only for now.

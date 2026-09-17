@@ -23,12 +23,12 @@ Converts between the four main ways of expressing an amount of substance in chem
 | 2 | Moles | Mass (g) | `m = n × M` |
 | 3 | Moles | Particles | `N = n × 6.022 × 10²³` |
 | 4 | Particles | Moles | `n = N / 6.022 × 10²³` |
-| 5 | Moles | Volume at STP (L) | `V = n × 22.4` |
-| 6 | Volume at STP (L) | Moles | `n = V / 22.4` |
+| 5 | Moles | Volume at STP (L) | `V = n × 22.7` |
+| 6 | Volume at STP (L) | Moles | `n = V / 22.7` |
 
 ### Constants used
 - **Avogadro's number:** 6.022 × 10²³ particles/mol
-- **Molar volume at STP:** 22.4 L/mol
+- **Molar volume at STP:** 22.7 dm³/mol (0 °C, 100 kPa — IB data booklet)
 
 ---
 
@@ -47,5 +47,5 @@ Moles: 1.9983 mol
 ## Notes
 
 - Molar mass must be entered manually — look it up from the [[Module-Periodic-Table]] or [[Module-Percent-Composition]] module.
-- The STP volume of 22.4 L/mol applies to ideal gases at 0 °C and 1 atm. Some IB questions use 22.7 L/mol at STP (0 °C, 100 kPa) — keep this in mind.
+- The calculator uses the IB value of 22.7 dm³/mol (0 °C, 100 kPa). The older 22.4 L/mol belongs to 0 °C and 1 atm. The value is set once in `constants.py` (`MOLAR_VOLUME_STP`) and shared with the Gas Laws module, so both always agree.
 - This module is also called by the [[Module-Equation-Balancer]] for optional mole conversion steps after balancing.

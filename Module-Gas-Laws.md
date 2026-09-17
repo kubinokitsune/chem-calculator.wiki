@@ -6,7 +6,15 @@
 
 ## What It Does
 
-Covers the four main gas law topics from IB Chemistry, all in one module. Solves for any unknown variable given the rest.
+Covers the gas law topics from IB Chemistry and solves for any unknown, **in the units the question uses**.
+
+| Quantity | Units |
+|----------|-------|
+| Pressure | atm, **kPa**, **Pa**, bar, mmHg |
+| Volume | L, **dm³**, mL, **cm³**, **m³** |
+| Temperature | **K**, **°C** |
+
+Everything is converted to SI (Pa, m³, K) and solved with **R = 8.314 J K⁻¹ mol⁻¹** (IB data booklet). The worked steps show each conversion.
 
 ---
 
@@ -14,78 +22,59 @@ Covers the four main gas law topics from IB Chemistry, all in one module. Solves
 
 ### 1. Ideal Gas Law — `PV = nRT`
 
-Solves for any one of the four variables:
+Leave the unknown blank and give the other three.
 
-| Solve for | Formula | Units |
-|-----------|---------|-------|
-| Pressure P | `P = nRT / V` | atm |
-| Volume V | `V = nRT / P` | L |
-| Moles n | `n = PV / RT` | mol |
-| Temperature T | `T = PV / nR` | K |
-
-**Constant used:** R = 0.08206 L·atm / (mol·K)
-
-**Example — volume of 1 mol at STP (0 °C, 1 atm):**
+**Example (IB style):** 0.0100 mol of gas at 25.0 °C in 250 cm³
 ```
-n=1, T=273.15 K, P=1 atm
-V = 1 × 0.08206 × 273.15 / 1 = 22.41 L
+V = 250 cm³ = 2.50 × 10⁻⁴ m³,  T = 25.0 °C = 298.15 K
+P = nRT / V = 0.0100 × 8.314 × 298.15 / 2.50 × 10⁻⁴
+P = 99.15 kPa
 ```
-
----
 
 ### 2. Combined Gas Law — `P₁V₁/T₁ = P₂V₂/T₂`
 
-Useful when the amount of gas (n) is constant but P, V, or T changes. Solves for P₂, V₂, or T₂.
+Solves for P₂, V₂ or T₂ (the Python function can solve any of the six). Temperatures are **always converted to kelvin first**, so entering °C gives the right answer.
 
-**Example:**
 ```
-P1=1 atm, V1=10 L, T1=300 K, V2=5 L, T2=300 K
-→ P2 = 2 atm
+100 kPa, 2.00 dm³, 27 °C  →  150 kPa, 127 °C
+V₂ = 1.78 dm³
 ```
 
----
+### 3. Gas Mixing
 
-### 3. Molar Volume
+Two samples combined into one container: n₁ and n₂ from PV = nRT, then PV = (n₁ + n₂)RT for the final state. Final T defaults to 298.15 K (25 °C) if left blank.
+
+### 4. Molar Volume
 
 | Option | Description |
 |--------|-------------|
-| Moles → Volume at STP | Uses 22.4 L/mol |
-| Volume at STP → Moles | Inverse |
-| Molar volume at any T and P | Uses `V = RT/P` |
+| Moles ↔ volume at STP | **22.7 dm³ mol⁻¹** (0 °C, 100 kPa — IB definition) |
+| Molar volume at any T and P | `V = RT/P` |
+
+### 5. Graham's Law of Effusion
+
+`rate₁ / rate₂ = √(M₂ / M₁)` — e.g. H₂ vs O₂ → 3.98.
+
+### 6. Dalton's Law of Partial Pressures
+
+`P_total = P₁ + P₂ + …` in whichever pressure unit you choose.
 
 ---
 
-### 4. Graham's Law of Effusion
+## Using it
 
-```
-rate₁ / rate₂ = √(M₂ / M₁)
-```
-
-Solves for the rate ratio, or finds an unknown molar mass given the other.
-
-**Example — H₂ vs O₂:**
-```
-M1=2 g/mol (H2), M2=32 g/mol (O2)
-rate1/rate2 = √(32/2) = 4.0
-H2 effuses 4× faster than O2
-```
+- **CLI:** after choosing the law, you are asked for the pressure, volume and temperature units (press Enter for atm / L / K).
+- **Web UI:** the *Units* row has three dropdowns; the field labels update as you change them.
+- **Python:** `ideal_gas_solve("P", V=250, n=0.01, T=25, P_unit="kPa", V_unit="cm3", T_unit="C")`, `combined_gas_solve(...)`, `gas_mixing_solve(...)`. The original atm/L functions (`ideal_gas_find_P` etc.) still exist.
 
 ---
 
-### 5. Dalton's Law of Partial Pressures
+## Validation
 
-```
-P_total = P₁ + P₂ + P₃ + ...
-Pᵢ = P_total × xᵢ
-```
-
-Calculates total pressure from partial pressures, partial pressure from mole fraction, or mole fraction of a gas in a mixture.
+Rejected with a clear message: zero/negative P, V or n; temperatures at or below absolute zero (including −273.15 °C); unknown units; missing values; NaN/infinite input.
 
 ---
 
-## Notes
+## Tests
 
-- All temperatures must be in **Kelvin** (K = °C + 273.15).
-- Pressures are in **atm** throughout.
-- The 22.4 L/mol molar volume is at 0 °C and 1 atm. Some IB syllabi use 22.7 L/mol at 0 °C and 100 kPa — check which your course uses.
-- The Gas Laws module does not yet have a web UI route — it is CLI only for now.
+`test_files/stress_new_features.py` sections A1–A5: hand-worked answers, a round trip through SI for **every** unit combination (14 400 checks), agreement with the original atm functions, random combined/mixing states, and invalid input.

@@ -70,15 +70,35 @@ A shared **`constants.py`** module was also introduced to centralise physical co
 
 ---
 
-## Current State — 2026
+## Accuracy Pass, IB Testing & New Features — September 2026
+
+A full review of the calculation code, then testing against IB-style problems and the web front end.
+
+**Bugs fixed**
+- Lower-case formulas were misread (`nh3` → nihonium, `hno3` → nobelium, `co2` → cobalt)
+- The balancer couldn't handle brackets (`Ca(OH)2`) and got hydrates wrong; it now refuses equations that are really two reactions instead of returning a zero coefficient
+- ICE solver: reactions starting from products returned 0, and very small K crashed
+- Metal hydrides (NaH, LiAlH₄), ionic formulas with brackets (Al₂(SO₄)₃), CH₃COOH identified as a base, empirical formulas from noisy data, 22.4 vs 22.7 dm³ mismatch between modules
+- Bond enthalpies aligned with the IB data booklet (CH₄ combustion = −808 kJ)
+- Web page: ΔS unit (kJ vs J), lower-case input, `→` arrows, `Infinity` in JSON, and a Calculate button that could never enable on "solve-for" forms
+
+**New**
+- Gas laws in kPa / Pa / m³ / dm³ / cm³ / °C ([[Module-Gas-Laws]])
+- Ionic equations, half-equations, acidic/basic solutions and the half-equation method for redox ([[Module-Equation-Balancer]])
+- Limiting reactant in grams with auto-balancing and wrong-coefficient detection ([[Module-Limiting-Reactant]])
+- ΔG° = −RT ln K ([[Module-Thermodynamics]])
+- New test suites: IB worked problems, API contract tests and a 36 000-check stress test ([[Diagnostics]])
+
+---
+
+## Current State — September 2026
 
 | Layer | Status |
 |-------|--------|
 | 17 calculation modules | Complete |
 | CLI (`main.py`) | Complete — options 1–17 |
-| Flask web UI | Working — original 11 modules connected |
-| Newer modules (12–17) web routes | Not yet added to web UI |
-| Diagnostic suite | Complete — automated, covers all modules |
+| Flask web UI (CHEMCALC FX-17) | All 17 modules connected and contract-tested |
+| Test suites | 7 suites, ~37 000 automated checks |
 | C UI | In development |
 
-The project is ongoing. Next priorities are wiring the newer modules into the web UI and expanding the C interface.
+Next ideas: percentage yield from the limiting-reactant result, and hardening the Flask app (debug mode off, no source files served) before hosting it anywhere.

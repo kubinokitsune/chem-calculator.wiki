@@ -109,12 +109,25 @@ Browser  ──HTTP POST──▶  Flask (app.py)  ──import──▶  Python
 | `POST /api/ionic` | [[Module-Ionic-Bonding]] |
 | `POST /api/yield_calc` | [[Module-Percentage-Yield]] |
 | `POST /api/periodic` | [[Module-Periodic-Table]] |
-| `POST /api/gaslaws` | [[Module-Gas-Laws]] |
-| `POST /api/acidbase` | [[Module-Acid-Base]] |
+| `POST /api/gas_laws` | [[Module-Gas-Laws]] |
+| `POST /api/acid_base` | [[Module-Acid-Base]] |
 | `POST /api/thermo` | [[Module-Thermodynamics]] |
 | `POST /api/ice` | [[Module-ICE-Solver]] |
 | `POST /api/electrochem` | [[Module-Electrochemistry]] |
 | `POST /api/kinetics` | [[Module-Kinetics]] |
+
+---
+
+### Request details added in September 2026
+
+| Endpoint | New fields |
+|----------|-----------|
+| `/api/gas_laws` | `p_unit` (atm, kPa, Pa, bar, mmHg), `v_unit` (L, dm3, mL, cm3, m3), `t_unit` (K, C) — default atm / L / K; response `unit` + `unit_label` |
+| `/api/equation` | `medium` ("", "acidic", "basic"); response `added`, `reactants`, `products`, and notes in `warnings` |
+| `/api/limiting` | `unit` ("mol" or "g"), each reactant's `amount` (old `moles` still accepted), blank coefficients = auto-balance; response `limiting_all`, `yields_g`, `leftovers_g`, `equation`, `balanced` |
+| `/api/thermo` (gibbs) | `dS` is now in **J/(mol·K)** |
+
+All formula fields accept lower case, and responses are strict JSON (infinite values are sent as `null`).
 
 ---
 
@@ -133,7 +146,10 @@ Then open **http://localhost:5000** in your browser.
 ## Notes
 
 - The server runs in debug mode on port 5000 by default — do not expose this to the internet as-is.
-- All calculation errors from the Python modules are caught and returned as `{"error": "..."}` JSON, so the front-end displays them cleanly rather than crashing.
+- All calculation errors are returned as `{"error": "..."}` with HTTP 400 and a readable message (e.g. *"A required number is blank."*, *"Missing value: n"*), so the front-end displays them cleanly rather than crashing.
+- The **= Calculate** button lights up once every required field is filled. Fields with a "—" placeholder (the solve-for / optional ones) and fields with a default (T = 298.15) don't block it.
+- The gas-law form has a *Units* row, the balancer a *Solution* dropdown, and the limiting-reactant form an *Amounts in* (mol / g) dropdown.
+- `test_files/test_api.py` checks that every request the page sends matches what the server expects.
 - The Flask app uses `sys.path` manipulation to import the sibling module files — run it from the `chemistry-calculator/` directory.
 
 ---

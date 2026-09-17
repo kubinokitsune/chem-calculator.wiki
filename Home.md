@@ -32,7 +32,7 @@ Welcome to the wiki for the **IB Chemistry Calculator**, a personal project by F
 
 - [[Project-History]] — How and why this project started, and where it's going
 - [[Web-UI]] — The Flask-based browser interface
-- [[Diagnostics]] — The automated test suite
+- [[Diagnostics]] — The automated test suites (IB worked problems, API contract, 36 000-check stress test)
 
 ---
 
@@ -50,6 +50,17 @@ python main.py
 python ui_interface/app.py
 # then open http://localhost:5000
 
-# Run all tests
-python run_diagnostics.py
+# Run the tests
+python test_files/run_diagnostics.py
+python test_files/test_ib_chemistry.py
+python test_files/stress_new_features.py
 ```
+
+---
+
+## Recent Changes (September 2026)
+
+- **Gas laws in IB units** — kPa / Pa / bar / mmHg, dm³ / cm³ / m³, K / °C ([[Module-Gas-Laws]])
+- **Ionic equations and half-equations**, with acidic/basic solution and the half-equation method for tricky redox ([[Module-Equation-Balancer]])
+- **Limiting reactant in grams**, auto-balancing, and checks that catch wrong coefficients ([[Module-Limiting-Reactant]])
+- ΔG° = −RT ln K, IB bond enthalpies, ΔS in J K⁻¹ mol⁻¹ on the web page, many input fixes — see [[Project-History]]

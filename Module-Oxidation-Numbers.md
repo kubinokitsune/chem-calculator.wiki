@@ -57,4 +57,6 @@ Verification: sum = +0  (expected +0)
 
 - Works for compounds and polyatomic ions (enter the charge when prompted).
 - Can handle peroxides — the module prompts you if oxygen is present and the formula is not in its known peroxide list.
+- Metal hydrides are detected automatically: in NaH, CaH₂ or LiAlH₄ hydrogen is given −1.
+- Cl, Br and I are solved as unknowns, so oxoacids work (HClO₄ → Cl +7).
 - If more than one element has an unknown oxidation state, the algebraic step cannot solve it and an error is raised. This is a known limitation for complex transition metal compounds.

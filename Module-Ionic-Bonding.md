@@ -56,4 +56,5 @@ The formula writer finds the lowest common multiple of the charges and divides t
 
 - Electronegativity values are stored internally for common elements on the Pauling scale.
 - The bond classification is a simplified IB-level rule. Real bonding is a spectrum — these cutoffs are guidelines.
-- For the formula writer, polyatomic ions (like SO₄²⁻ or NH₄⁺) are treated as a unit — parentheses are automatically added when the subscript is greater than 1.
+- For the formula writer, polyatomic ions (like SO₄²⁻ or NH₄⁺) are treated as a unit — parentheses are added when the subscript is greater than 1: Al³⁺ + SO₄²⁻ → **Al₂(SO₄)₃**, Fe³⁺ + OH⁻ → **Fe(OH)₃**, NH₄⁺ + S²⁻ → **(NH₄)₂S**.
+- Element symbols can be typed in lower case.

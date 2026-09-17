@@ -44,5 +44,7 @@ Empirical Formula: CH2O
 ## Notes
 
 - Input can be grams or percentages — the math is identical since both give mole ratios.
-- Element symbols must match standard notation (e.g. `Fe`, not `fe` or `FE`). The menu automatically capitalizes the first letter.
+- Element symbols can be typed in lower case (`fe`, `c`) — they are capitalised automatically.
+- Ratios are turned into whole numbers by finding the smallest multiplier (1–12) that puts every ratio within 0.1 of a whole number, so noisy lab data still gives the right formula (e.g. Fe 72.4 %, O 27.6 % → ratio 1 : 1.33 → ×3 → **Fe₃O₄**). The web UI shows this multiplier step.
+- A mass of zero (or negative) is rejected with a clear message.
 - For molecular formula, divide the molecular mass by the empirical formula mass to get the multiplier — that step is done manually for now.

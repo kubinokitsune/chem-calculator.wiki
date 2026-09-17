@@ -84,7 +84,9 @@ A catalyst speeds up both forward and reverse reactions equally — it does **no
 
 ## Notes
 
-- The bisection solver uses a tolerance of 1×10⁻¹⁰ and a maximum of 1 000 iterations — more than sufficient for IB-level problems.
+- The bisection solver narrows x until it can't get any closer in floating point (up to 1 100 steps). Because Q rises steadily from 0 (a product used up) to infinity (a reactant used up), the answer is always bracketed — so very small K (10⁻³⁰) and very large K both work.
+- Reactions that start with **only products** now shift in reverse correctly (x < 0). If a reactant and a product both start at zero, nothing can happen and a clear error is given.
+- With a reactant at zero and products present, Q is infinite; the web API sends this as `null` because browsers can't read `Infinity` in JSON.
 - Kc and Kp expressions only include **aqueous and gaseous** species (pure solids and liquids are omitted, as per IB convention).
 - The `R_ATM` constant (0.08206 L·atm/mol·K) used here comes from `constants.py`.
 
