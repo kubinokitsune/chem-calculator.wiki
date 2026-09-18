@@ -118,6 +118,8 @@ Three calculations:
 ## Notes
 
 - All calculations assume **25°C** (Kw = 1.0×10⁻¹⁴). At other temperatures Kw changes.
+- **pH of salt solutions:** CH₃COONa (salt of a weak acid) is basic — Kb = Kw/Ka, [OH⁻] = √(Kb·C); NH₄Cl (salt of a weak base) is acidic — Ka = Kw/Kb.
+- **pKa from half-equivalence:** half way to the equivalence point [HA] = [A⁻], so pH = pKa.
 - **Titration** is on the web page: enter the titrant concentration, the volumes in cm³ and the mole ratio (e.g. H₂SO₄ + 2NaOH → 1 : 2) to get the unknown concentration or the volume needed, plus the equivalence-point pH.
 - The identifier accepts lower-case formulas (`hno3`), recognises carboxylic acids (CH₃COOH is an acid, not a base) and common weak bases (NH₃, amines).
 - The weak acid/base solver handles most IB-level problems. For polyprotic acids (H₂SO₄ second dissociation, H₃PO₄, etc.), only the first dissociation is modelled.

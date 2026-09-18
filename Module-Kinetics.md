@@ -2,7 +2,9 @@
 
 **File:** `modules/chemistry-calculator/kinetics.py`
 
-*(All five tools — order from experiments, Arrhenius, half-life, **integrated rate laws** and k units — are on the web page too.)*
+*(All six tools — order from experiments, Arrhenius, half-life, integrated rate laws, the **Arrhenius graph method** and k units — are on the web page too.)*
+
+**Arrhenius graph:** give several (T, k) pairs and it plots ln k against 1/T, fits a line of best fit, and reads off Ea from the gradient (−Ea/R) and A from the intercept (ln A), with r² for the fit.
 **Entry point:** `kinetics_menu()`
 **Dependencies:** `constants.py` (R = 8.314 J/mol·K)
 

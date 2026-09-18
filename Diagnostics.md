@@ -33,10 +33,10 @@ All of these run automatically on every push through GitHub Actions
 | `stress_test.py` | 492 | Edge cases, error handling and cross-module consistency |
 | `test_ice_solver.py` | 78 | ICE solver, Q vs K, Kc ↔ Kp, Le Chatelier |
 | `test_thermodynamics.py` | 73 | Calorimetry, Hess, bond enthalpy, ΔH°rxn, Gibbs |
-| `test_ib_chemistry.py` | 92 | **IB-style worked problems** by syllabus topic (S1.4, R2.1, S1.5, R1.1–R1.4, R2.2–R2.3, R3.1–R3.2, S2), answers worked by hand and checked to 3 significant figures |
-| `test_api.py` | 279 | **Front-end ↔ back-end contract:** every URL in `index.html` exists, requests are sent exactly as the page sends them, responses are strict JSON (no `Infinity`/`NaN`), bad input returns a readable 400 |
+| `test_ib_chemistry.py` | 182 | **IB-style worked problems** by syllabus topic (S1.4, R2.1, S1.5, R1.1–R1.4, R2.2–R2.3, R3.1–R3.2, S2), answers worked by hand and checked to 3 significant figures |
+| `test_api.py` | 367 | **Front-end ↔ back-end contract:** every URL in `index.html` exists, requests are sent exactly as the page sends them, responses are strict JSON (no `Infinity`/`NaN`), bad input returns a readable 400 |
 | `stress_new_features.py` | 36 051 | Gas-law units, ionic/redox balancing, limiting reactant (see below) |
-| `test_ui.py` | 78 | **Browser click-through** with Playwright: opens the real page in Chromium, clicks every module and option, presses "Try example" and Calculate, checks significant-figure rounding, Copy, Enter, the limiting → % yield chain, recent calculations, and theme/accent saving |
+| `test_ui.py` | 102 | **Browser click-through** with Playwright: opens the real page in Chromium, clicks every module and option, presses "Try example" and Calculate, checks significant-figure rounding, Copy, Enter, the limiting → % yield chain, recent calculations, and theme/accent saving |
 
 ### Browser tests
 

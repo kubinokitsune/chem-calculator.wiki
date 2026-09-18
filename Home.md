@@ -1,6 +1,6 @@
 # Chemistry Calculator — Wiki
 
-Welcome to the wiki for the **IB Chemistry Calculator**, a personal project by Felipe "Pipe" Fonseca. This calculator covers the core quantitative topics in IB Chemistry through both a command-line interface and a browser-based web UI.
+Welcome to the wiki for the **IB Chemistry Calculator**, a personal project by Felipe "Pipe" Fonseca. It covers the quantitative topics in IB Chemistry — 22 modules — through both a command-line interface and a browser-based web UI.
 
 ---
 
@@ -25,6 +25,11 @@ Welcome to the wiki for the **IB Chemistry Calculator**, a personal project by F
 | 15 | Equilibrium & ICE Table Solver | [[Module-ICE-Solver]] |
 | 16 | Electrochemistry | [[Module-Electrochemistry]] |
 | 17 | Kinetics | [[Module-Kinetics]] |
+| 18 | Solutions (concentration & dilution) | [[Module-Solutions]] |
+| 19 | Isotopes & Relative Atomic Mass | [[Module-Isotopes]] |
+| 20 | Uncertainties & Significant Figures | [[Module-Uncertainties]] |
+| 21 | Electron Configuration | [[Module-Electron-Configuration]] |
+| 22 | Index of Hydrogen Deficiency | [[Module-IHD]] |
 
 ---
 
@@ -67,3 +72,4 @@ python test_files/stress_new_features.py
 - **Every module option is now on the web page** — titration, ΔH°f, ΔG° ↔ K, Q vs K, Le Chatelier, Kc ↔ Kp, integrated rate laws, half-cell picker ([[Web-UI]])
 - **Easier to use:** significant-figure setting, copy button, Enter to calculate, worked examples, recent calculations ([[Web-UI]])
 - **Tested and tidied:** browser click-through tests, GitHub Actions on every push, page split into `static/style.css` + `static/app.js`, safer hosting defaults ([[Diagnostics]])
+- **Five new IB topics** — solutions and dilution, isotopes and Ar, uncertainties, electron configuration, IHD — plus molecular formula, combustion analysis, ΔS° from S° values, the Arrhenius graph method, salt pH and pKa from half-equivalence

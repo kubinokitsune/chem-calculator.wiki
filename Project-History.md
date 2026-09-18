@@ -116,17 +116,32 @@ drives the real page in Chromium.
 
 ---
 
+## Filling the IB Gaps — September 2026
+
+A review against the IB syllabus found topics the calculator could not do, so
+five modules were added — **solutions and dilution** (c = n/V, c₁V₁ = c₂V₂,
+standard solutions, ppm), **isotopes and relative atomic mass** (including
+working backwards from Ar), **uncertainties and significant figures** for IA
+work, **electron configuration** (with the Cr/Cu exceptions and 4s-before-3d for
+ions) and the **index of hydrogen deficiency** — taking the calculator from 17 to
+**22 modules**.
+
+Existing modules gained the pieces they were missing: molecular formula from the
+empirical formula and Mr, combustion analysis, ΔS° from standard entropies, the
+graphical Arrhenius method, the pH of salt solutions, and pKa from the
+half-equivalence point.
+
+---
+
 ## Current State — September 2026
 
 | Layer | Status |
 |-------|--------|
-| 17 calculation modules | Complete |
-| CLI (`main.py`) | Complete — options 1–17 |
-| Flask web UI (CHEMCALC FX-17) | All 17 modules connected and contract-tested |
+| 22 calculation modules | Complete |
+| CLI (`main.py`) | Complete — options 1–22 |
+| Flask web UI (CHEMCALC FX-17) | All 22 modules connected and contract-tested |
 | Test suites | 8 suites, ~37 000 automated checks, run in CI on every push |
 | C UI | In development |
 
-Next ideas: the IB topics the calculator still lacks — concentration and dilution
-(c = n/V, c₁V₁ = c₂V₂), relative atomic mass from isotope abundances, molecular
-formula from the empirical formula, significant-figure and uncertainty handling for
-IA work, and ΔS° from standard entropies.
+Next ideas: hosting the web version somewhere students can reach, and a
+cut-down build for a handheld graphic calculator (Casio fx-CG50 and TI-84 Plus CE).

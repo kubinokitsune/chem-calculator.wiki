@@ -143,11 +143,17 @@ Every module option is reachable from the page, including the tools added in Sep
 | Equation Balancer | molecular and **ionic** equations, half-equations, **acidic / basic** solution |
 | Limiting Reactant | amounts in **mol or g**, blank coefficients = auto-balance, chain to % Yield |
 | Gas Laws | ideal, combined, mixing, Graham, Dalton — in **kPa/Pa/bar/mmHg, dm³/cm³/m³, K/°C** |
-| Acid-Base | pH converter, strong/weak acid and base, buffer, **titration**, identifier |
-| Thermodynamics | calorimetry, Hess, bond enthalpy, **ΔH° from ΔH°f**, ΔG = ΔH − TΔS, **ΔG° ↔ K**, **spontaneity from signs** |
+| Acid-Base | pH converter, strong/weak acid and base, buffer, titration, **salt pH**, **pKa from half-equivalence**, identifier |
+| Thermodynamics | calorimetry, Hess, bond enthalpy, ΔH° from ΔH°f, **ΔS° from S°**, ΔG = ΔH − TΔS, ΔG° ↔ K, spontaneity from signs |
 | Equilibrium | ICE table, **Q vs K**, **Le Chatelier**, **Kc ↔ Kp** |
 | Electrochemistry | **cell from two half-cells (table)**, manual E° values, Faraday, Nernst |
-| Kinetics | order from experiments, Arrhenius, half-life, **integrated rate laws**, k units |
+| Kinetics | order from experiments, Arrhenius, half-life, integrated rate laws, **Arrhenius graph (ln k vs 1/T)**, k units |
+| Empirical Formula | masses or percentages, **combustion analysis**, **molecular formula from Mr** |
+| Solutions | c = n/V, n = cV, V = n/c, from a mass, mass for a standard solution, g dm⁻³ ↔ mol dm⁻³, dilution, ppm |
+| Isotopes | Ar from abundances, abundances from Ar |
+| Uncertainty | absolute ↔ %, adding, multiplying, powers, % error, significant figures |
+| Electron Configuration | full and noble-gas shorthand, atoms and ions |
+| IHD | rings and π bonds from a molecular formula |
 
 ### Request details added in September 2026
 
@@ -163,6 +169,15 @@ Every module option is reachable from the page, including the tools added in Sep
 | `/api/acid_base` | new type `titration` (volumes in cm³, mole ratio, optional strengths) |
 | `/api/electrochem` | new type `cell_pick` (two half-cell labels) |
 | `GET /api/reduction_potentials` | the 21 standard reduction potentials, highest first |
+| `POST /api/solutions` | concentration, moles, volume, from_mass, mass_needed, convert, dilution, ppm |
+| `POST /api/isotopes` | ar, abundance |
+| `POST /api/uncertainty` | convert, add, multiply, power, error, sigfig |
+| `POST /api/electron_config` | element + charge |
+| `POST /api/ihd` | molecular formula |
+| `/api/empirical` | `type`: masses (default), combustion, molecular |
+| `/api/thermo` | also `entropy` |
+| `/api/kinetics` | also `arrhenius_graph` |
+| `/api/acid_base` | also `salt`, `half_equivalence` |
 
 Every successful response also carries **`answers`** — the numeric results as
 `{label, value, unit}` in full precision, which is what the significant-figure

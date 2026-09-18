@@ -97,6 +97,7 @@ Qualitative spontaneity analysis:
 
 - Bond enthalpy calculations give **estimates** only — they use average bond energies, not exact values for a specific molecule.
 - ΔG uses T in **Kelvin** and ΔS in **J/mol·K** (the calculator converts automatically).
+- **ΔS°rxn** = Σ n·S°(products) − Σ n·S°(reactants), in J K⁻¹ mol⁻¹ (S° is positive even for elements).
 - R comes from `constants.py`; bond enthalpies and specific heats are tables in `thermodynamics.py`.
 
 ---

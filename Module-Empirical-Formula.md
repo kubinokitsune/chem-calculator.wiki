@@ -47,4 +47,6 @@ Empirical Formula: CH2O
 - Element symbols can be typed in lower case (`fe`, `c`) — they are capitalised automatically.
 - Ratios are turned into whole numbers by finding the smallest multiplier (1–12) that puts every ratio within 0.1 of a whole number, so noisy lab data still gives the right formula (e.g. Fe 72.4 %, O 27.6 % → ratio 1 : 1.33 → ×3 → **Fe₃O₄**). The web UI shows this multiplier step.
 - A mass of zero (or negative) is rejected with a clear message.
+- **Molecular formula:** give the empirical formula and the molecular mass and it works out n = Mr ÷ empirical mass (CH₂O with Mr 180.16 → C₆H₁₂O₆).
+- **Combustion analysis:** enter the masses of CO₂ and H₂O produced (and the sample mass) and it finds the empirical formula, working out oxygen by difference. If C and H account for the whole sample it says so rather than inventing a stray oxygen.
 - For molecular formula, divide the molecular mass by the empirical formula mass to get the multiplier — that step is done manually for now.
