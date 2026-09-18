@@ -91,6 +91,31 @@ A full review of the calculation code, then testing against IB-style problems an
 
 ---
 
+## Finishing the Web UI — September 2026
+
+Three batches of work on the browser interface.
+
+**1 — Everything the modules can do is now on the page.** Titration; ΔH°rxn from
+ΔH°f; ΔG° ↔ K; spontaneity from the signs of ΔH and ΔS; Q vs K, Le Chatelier and
+Kc ↔ Kp; integrated rate laws; a half-cell picker that writes the overall redox
+equation; and a molar-mass box that accepts a formula.
+
+**2 — Easier to use.** A significant-figure setting (Auto, 2–6 s.f.) that rounds
+answers without touching formulas, a copy button, Enter to calculate, a worked
+example for every module and option, a list of recent calculations, and a link
+from Limiting Reactant into % Yield. Along the way, several modules that had been
+ignoring the Detail/Compact setting were put through one shared display.
+
+**3 — Engineering.** `index.html` was split into `static/style.css` and
+`static/app.js`; only that folder is served, so `app.py` and the server log can no
+longer be downloaded; Flask debug mode became opt-in (`CHEMCALC_DEBUG=1`) and the
+server listens on localhost by default; security headers were added; and
+[GitHub Actions](https://github.com/kubinokitsune/chem-calculator/actions) now runs
+all eight suites on every push, including a **browser click-through test** that
+drives the real page in Chromium.
+
+---
+
 ## Current State — September 2026
 
 | Layer | Status |
@@ -98,7 +123,10 @@ A full review of the calculation code, then testing against IB-style problems an
 | 17 calculation modules | Complete |
 | CLI (`main.py`) | Complete — options 1–17 |
 | Flask web UI (CHEMCALC FX-17) | All 17 modules connected and contract-tested |
-| Test suites | 7 suites, ~37 000 automated checks |
+| Test suites | 8 suites, ~37 000 automated checks, run in CI on every push |
 | C UI | In development |
 
-Next ideas: percentage yield from the limiting-reactant result, and hardening the Flask app (debug mode off, no source files served) before hosting it anywhere.
+Next ideas: the IB topics the calculator still lacks — concentration and dilution
+(c = n/V, c₁V₁ = c₂V₂), relative atomic mass from isotope abundances, molecular
+formula from the empirical formula, significant-figure and uncertainty handling for
+IA work, and ΔS° from standard entropies.

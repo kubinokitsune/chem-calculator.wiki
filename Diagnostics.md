@@ -17,7 +17,11 @@ python test_files/test_thermodynamics.py
 python test_files/test_ib_chemistry.py
 python test_files/test_api.py
 python test_files/stress_new_features.py
+python test_files/test_ui.py        # needs playwright (see below)
 ```
+
+All of these run automatically on every push through GitHub Actions
+(`.github/workflows/tests.yml`).
 
 ---
 
@@ -30,8 +34,19 @@ python test_files/stress_new_features.py
 | `test_ice_solver.py` | 78 | ICE solver, Q vs K, Kc ↔ Kp, Le Chatelier |
 | `test_thermodynamics.py` | 73 | Calorimetry, Hess, bond enthalpy, ΔH°rxn, Gibbs |
 | `test_ib_chemistry.py` | 92 | **IB-style worked problems** by syllabus topic (S1.4, R2.1, S1.5, R1.1–R1.4, R2.2–R2.3, R3.1–R3.2, S2), answers worked by hand and checked to 3 significant figures |
-| `test_api.py` | 114 | **Front-end ↔ back-end contract:** every URL in `index.html` exists, requests are sent exactly as the page sends them, responses are strict JSON (no `Infinity`/`NaN`), bad input returns a readable 400 |
+| `test_api.py` | 279 | **Front-end ↔ back-end contract:** every URL in `index.html` exists, requests are sent exactly as the page sends them, responses are strict JSON (no `Infinity`/`NaN`), bad input returns a readable 400 |
 | `stress_new_features.py` | 36 051 | Gas-law units, ionic/redox balancing, limiting reactant (see below) |
+| `test_ui.py` | 78 | **Browser click-through** with Playwright: opens the real page in Chromium, clicks every module and option, presses "Try example" and Calculate, checks significant-figure rounding, Copy, Enter, the limiting → % yield chain, recent calculations, and theme/accent saving |
+
+### Browser tests
+
+```bash
+py -m pip install -r requirements-dev.txt
+py -m playwright install chromium
+py test_files/test_ui.py
+```
+
+Without Playwright the suite prints how to install it and exits without failing.
 
 ### `stress_new_features.py`
 

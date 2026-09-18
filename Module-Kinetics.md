@@ -1,6 +1,8 @@
 # Module 17 — Kinetics
 
 **File:** `modules/chemistry-calculator/kinetics.py`
+
+*(All five tools — order from experiments, Arrhenius, half-life, **integrated rate laws** and k units — are on the web page too.)*
 **Entry point:** `kinetics_menu()`
 **Dependencies:** `constants.py` (R = 8.314 J/mol·K)
 

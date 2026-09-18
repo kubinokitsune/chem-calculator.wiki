@@ -1,6 +1,8 @@
 # Module 16 — Electrochemistry
 
 **File:** `modules/chemistry-calculator/electrochemistry.py`
+
+*On the web page, **Cell from two half-cells** lets you pick both half-cells from the data-booklet table: it decides which is the cathode, writes both half-equations and the balanced overall equation, and works out n, E°cell and ΔG°.*
 **Entry point:** `electrochemistry_menu()`
 **Dependencies:** `constants.py` (F, R, REDUCTION_POTENTIALS)
 

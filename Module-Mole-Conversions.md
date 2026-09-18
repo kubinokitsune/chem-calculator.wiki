@@ -29,6 +29,7 @@ Converts between the four main ways of expressing an amount of substance in chem
 ### Constants used
 - **Avogadro's number:** 6.022 × 10²³ particles/mol
 - **Molar volume at STP:** 22.7 dm³/mol (0 °C, 100 kPa — IB data booklet)
+- In the web UI the molar-mass box also accepts a **formula** (`CaCO3`, `h2o`) and works M out for you.
 
 ---
 

@@ -64,3 +64,6 @@ python test_files/stress_new_features.py
 - **Ionic equations and half-equations**, with acidic/basic solution and the half-equation method for tricky redox ([[Module-Equation-Balancer]])
 - **Limiting reactant in grams**, auto-balancing, and checks that catch wrong coefficients ([[Module-Limiting-Reactant]])
 - ΔG° = −RT ln K, IB bond enthalpies, ΔS in J K⁻¹ mol⁻¹ on the web page, many input fixes — see [[Project-History]]
+- **Every module option is now on the web page** — titration, ΔH°f, ΔG° ↔ K, Q vs K, Le Chatelier, Kc ↔ Kp, integrated rate laws, half-cell picker ([[Web-UI]])
+- **Easier to use:** significant-figure setting, copy button, Enter to calculate, worked examples, recent calculations ([[Web-UI]])
+- **Tested and tidied:** browser click-through tests, GitHub Actions on every push, page split into `static/style.css` + `static/app.js`, safer hosting defaults ([[Diagnostics]])

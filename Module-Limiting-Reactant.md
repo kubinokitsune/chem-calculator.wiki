@@ -63,7 +63,7 @@ Masses are only calculated when **every name is a real formula and the equation 
 ## Using it
 
 - **CLI:** enter formulas, press Enter at each coefficient for auto-balance, then choose `m`oles or `g`rams.
-- **Web UI:** *Amounts in* dropdown (mol / g); coefficient boxes show *auto* when blank.
+- **Web UI:** *Amounts in* dropdown (mol / g); coefficient boxes show *auto* when blank. After a calculation in grams, **→ % Yield** sends the theoretical yield of a chosen product into the % Yield module.
 
 ---
 

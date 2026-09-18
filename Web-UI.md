@@ -1,6 +1,7 @@
 # Web UI
 
-**Files:** `modules/chemistry-calculator/ui_interface/app.py`, `ui_interface/index.html`
+**Files:** `ui_interface/app.py` (Flask API), `ui_interface/index.html`,
+`ui_interface/static/style.css`, `ui_interface/static/app.js`, `ui_interface/static/fonts/`
 **Framework:** Flask (Python)
 
 ---
@@ -44,6 +45,20 @@ When the module count grew to 17, the UI was redesigned from the ground up. A fl
 - **Colour indicators:** five coloured dots in the header (blue, teal, purple, orange, red) map to topic categories at a glance
 - **Detail mode:** a "Detail" button in the header expands the output to show additional working steps
 - **Theme:** dark by default, light mode toggle in the top right
+
+### Working with answers (September 2026)
+
+| Control | What it does |
+|---------|--------------|
+| **Answers: Auto / 2–6 s.f.** | Rounds every numeric answer to the chosen number of significant figures. Auto shows 4 s.f. In Detail mode the full working stays and a final line is added: *"Answer to 3 s.f.: P = 99.2 kPa"*. Formulas and equations are never rounded. |
+| **≡ Detail / ◼ Compact** | Full working, or just the answer. Switching re-renders the answer already on screen. |
+| **⧉ Copy** | Copies what is on the screen (answer, working, warnings). |
+| **★ Try example** | Fills the form with a worked IB-style example — one for every module and every option (56 in total). |
+| **⟲ Recent** | The last 20 answers, kept in your browser. Click one to see it again; Clear empties the list. |
+| **Enter** | Calculates, from any field. |
+| **→ % Yield** | After a limiting-reactant calculation in grams, sends the theoretical yield of a chosen product straight into the % Yield module. |
+
+Preferences (theme, accent, detail mode, significant figures) and the recent list are stored in that browser only — nothing is sent anywhere.
 
 ### Topic sections
 
@@ -118,6 +133,22 @@ Browser  ──HTTP POST──▶  Flask (app.py)  ──import──▶  Python
 
 ---
 
+### Modules and options
+
+Every module option is reachable from the page, including the tools added in September 2026:
+
+| Module | Options |
+|--------|---------|
+| Mole Conversions | mass ↔ moles ↔ particles ↔ volume; the molar-mass box also accepts a **formula** (`CaCO3`) |
+| Equation Balancer | molecular and **ionic** equations, half-equations, **acidic / basic** solution |
+| Limiting Reactant | amounts in **mol or g**, blank coefficients = auto-balance, chain to % Yield |
+| Gas Laws | ideal, combined, mixing, Graham, Dalton — in **kPa/Pa/bar/mmHg, dm³/cm³/m³, K/°C** |
+| Acid-Base | pH converter, strong/weak acid and base, buffer, **titration**, identifier |
+| Thermodynamics | calorimetry, Hess, bond enthalpy, **ΔH° from ΔH°f**, ΔG = ΔH − TΔS, **ΔG° ↔ K**, **spontaneity from signs** |
+| Equilibrium | ICE table, **Q vs K**, **Le Chatelier**, **Kc ↔ Kp** |
+| Electrochemistry | **cell from two half-cells (table)**, manual E° values, Faraday, Nernst |
+| Kinetics | order from experiments, Arrhenius, half-life, **integrated rate laws**, k units |
+
 ### Request details added in September 2026
 
 | Endpoint | New fields |
@@ -126,6 +157,16 @@ Browser  ──HTTP POST──▶  Flask (app.py)  ──import──▶  Python
 | `/api/equation` | `medium` ("", "acidic", "basic"); response `added`, `reactants`, `products`, and notes in `warnings` |
 | `/api/limiting` | `unit` ("mol" or "g"), each reactant's `amount` (old `moles` still accepted), blank coefficients = auto-balance; response `limiting_all`, `yields_g`, `leftovers_g`, `equation`, `balanced` |
 | `/api/thermo` (gibbs) | `dS` is now in **J/(mol·K)** |
+| `/api/thermo` | new types `std_enthalpy`, `gibbs_k`, `spontaneity` |
+| `/api/ice` | `type`: `table` (default), `q_vs_k`, `le_chatelier`, `kc_kp` |
+| `/api/kinetics` | new type `integrated` (0/1/2 order) |
+| `/api/acid_base` | new type `titration` (volumes in cm³, mole ratio, optional strengths) |
+| `/api/electrochem` | new type `cell_pick` (two half-cell labels) |
+| `GET /api/reduction_potentials` | the 21 standard reduction potentials, highest first |
+
+Every successful response also carries **`answers`** — the numeric results as
+`{label, value, unit}` in full precision, which is what the significant-figure
+setting rounds. Text such as "Limiting reactant: O2" comes back as `headline`.
 
 All formula fields accept lower case, and responses are strict JSON (infinite values are sent as `null`).
 
@@ -141,15 +182,28 @@ python ui_interface/app.py
 
 Then open **http://localhost:5000** in your browser.
 
+### Settings
+
+| Environment variable | Default | Meaning |
+|----------------------|---------|---------|
+| `CHEMCALC_DEBUG` | off | `1` turns on Flask's debugger — local use only, it allows running code on the server |
+| `CHEMCALC_HOST` | `127.0.0.1` | Set to `0.0.0.0` to accept connections from other machines |
+| `PORT` | `5000` | Port to listen on |
+
+Only `ui_interface/static/` is served to the browser, so `app.py`, the server log
+and the calculator modules cannot be downloaded. Responses carry
+`Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` and
+`X-Frame-Options` headers.
+
 ---
 
 ## Notes
 
-- The server runs in debug mode on port 5000 by default — do not expose this to the internet as-is.
+- Debug mode is **off** unless `CHEMCALC_DEBUG=1`, and the server listens on localhost only unless `CHEMCALC_HOST` says otherwise.
 - All calculation errors are returned as `{"error": "..."}` with HTTP 400 and a readable message (e.g. *"A required number is blank."*, *"Missing value: n"*), so the front-end displays them cleanly rather than crashing.
 - The **= Calculate** button lights up once every required field is filled. Fields with a "—" placeholder (the solve-for / optional ones) and fields with a default (T = 298.15) don't block it.
 - The gas-law form has a *Units* row, the balancer a *Solution* dropdown, and the limiting-reactant form an *Amounts in* (mol / g) dropdown.
-- `test_files/test_api.py` checks that every request the page sends matches what the server expects.
+- `test_files/test_api.py` checks that every request the page sends matches what the server expects, and `test_files/test_ui.py` clicks through the real page in a browser.
 - The Flask app uses `sys.path` manipulation to import the sibling module files — run it from the `chemistry-calculator/` directory.
 
 ---

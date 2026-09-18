@@ -80,7 +80,7 @@ Also gives a **qualitative spontaneity analysis** (below).
 
 **ΔG° and K (HL):** `gibbs_from_K(K, T)` uses ΔG° = −RT ln K, and `K_from_gibbs(ΔG°, T)` goes the other way (e.g. K = 1.00 × 10³ at 298 K → ΔG° = −17.1 kJ mol⁻¹).
 
-**Web UI:** enter ΔS in **J K⁻¹ mol⁻¹** as given in IB questions (e.g. −199); the working shows the ÷ 1000 step.
+**Web UI:** enter ΔS in **J K⁻¹ mol⁻¹** as given in IB questions (e.g. −199); the working shows the ÷ 1000 step. The Thermodynamics module also offers **ΔH°rxn from ΔH°f values**, **ΔG° ↔ K** and **spontaneity from the signs of ΔH and ΔS** (with the crossover temperature).
 
 Qualitative spontaneity analysis:
 
