@@ -20,6 +20,16 @@ python test_files/stress_new_features.py
 python test_files/test_ui.py        # needs playwright (see below)
 ```
 
+The two calculator builds have their own suites:
+
+```bash
+# the fx-CG50 Python port (from modules/chemistry-calculator)
+python test_files/test_casio.py
+
+# the fx-CG50 add-in (from modules/casio-addin, needs gcc and make)
+make -C test
+```
+
 All of these run automatically on every push through GitHub Actions
 (`.github/workflows/tests.yml`).
 
@@ -37,6 +47,9 @@ All of these run automatically on every push through GitHub Actions
 | `test_api.py` | 367 | **Front-end ↔ back-end contract:** every URL in `index.html` exists, requests are sent exactly as the page sends them, responses are strict JSON (no `Infinity`/`NaN`), bad input returns a readable 400 |
 | `stress_new_features.py` | 36 051 | Gas-law units, ionic/redox balancing, limiting reactant (see below) |
 | `test_ui.py` | 102 | **Browser click-through** with Playwright: opens the real page in Chromium, clicks every module and option, presses "Try example" and Calculate, checks significant-figure rounding, Copy, Enter, the limiting → % yield chain, recent calculations, and theme/accent saving |
+| `test_casio.py` | 281 | The [[Casio-fx-CG50-Python-Port]]: every menu driven with scripted keypresses, the IB worked answers, all 118 elements against the desktop table, and the MicroPython limits (ASCII only, no f-strings, no classes, nothing imported that the calculator lacks) enforced with Python's tokenizer |
+| `casio-addin/test/test_core.c` | 305 | The [[Casio-fx-CG50-Add-in]]'s chemistry, compiled and run on a PC — including 10 000 random values through the number formatter |
+| `casio-addin/test/test_screens.c` | 44 | The add-in's **menus and entry fields**, driven through a fake screen and keypad that works out the ALPHA and SHIFT presses needed to type a formula |
 
 ### Browser tests
 

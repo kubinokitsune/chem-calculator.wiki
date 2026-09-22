@@ -140,8 +140,36 @@ half-equivalence point.
 | 22 calculation modules | Complete |
 | CLI (`main.py`) | Complete — options 1–22 |
 | Flask web UI (CHEMCALC FX-17) | All 22 modules connected and contract-tested |
-| Test suites | 8 suites, ~37 000 automated checks, run in CI on every push |
-| C UI | In development |
+| [[Casio-fx-CG50-Python-Port]] | Complete — ten files for the calculator's Python app |
+| [[Casio-fx-CG50-Add-in]] | Complete — `ChemCalc.g3a`, running on real hardware |
+| Test suites | 11 suites, ~37 700 automated checks, run in CI on every push |
+| C UI | Superseded by the fx-CG50 add-in |
 
-Next ideas: hosting the web version somewhere students can reach, and a
-cut-down build for a handheld graphic calculator (Casio fx-CG50 and TI-84 Plus CE).
+---
+
+## Onto the calculator — September 2026
+
+The handheld idea turned into two builds rather than one.
+
+The **Python port** came first: the same chemistry rewritten for MicroPython
+1.9.4 with no f-strings, no classes and an ASCII console, split into ten files
+so the app loads one topic at a time and stays inside the calculator's RAM.
+
+Then the obvious question — could it look like Statistics or Financial rather
+than a console program? It could not, in Python: the fx-CG50's Python app has
+**no way to read a keypress at all**, so softkeys and arrow-key menus are
+impossible from a `.py` file. That meant a **native add-in in C**, built with
+the fxSDK and gint, and it meant the chemistry had to be written a third time.
+
+It was written to stay testable: the core is plain C99 that includes no
+calculator headers, so the same files compile for the add-in and for tests on a
+PC, and a fake screen and keypad let the tests drive the real menus and entry
+fields. 349 checks cover it.
+
+Three bugs only the real calculator could show: the add-in would not start at
+all until it was given an internal name, it would not start a *second* time
+until `gint_setrestart(1)` was called, and number printing had to stop relying
+on the calculator's C library, which is not the one the tests run against.
+
+Next ideas: hosting the web version somewhere students can reach, and a TI-84
+Plus CE version.

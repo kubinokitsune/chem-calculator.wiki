@@ -1,6 +1,19 @@
 # Chemistry Calculator — Wiki
 
-Welcome to the wiki for the **IB Chemistry Calculator**, a personal project by Felipe "Pipe" Fonseca. It covers the quantitative topics in IB Chemistry — 22 modules — through both a command-line interface and a browser-based web UI.
+Welcome to the wiki for the **IB Chemistry Calculator**, a personal project by Felipe "Pipe" Fonseca. It covers the quantitative topics in IB Chemistry — 22 modules — on a computer through a command-line interface and a browser-based web UI, and on a **Casio fx-CG50 graphing calculator** through two separate builds.
+
+---
+
+## Where it runs
+
+| Version | What it is | Page |
+|---|---|---|
+| **Desktop** | Python CLI and Flask web UI — all 22 modules | [[Web-UI]] |
+| **fx-CG50 add-in** | a native `.g3a` application with its own MENU icon, softkeys and colour | [[Casio-fx-CG50-Add-in]] |
+| **fx-CG50 Python port** | ten `.py` files for the calculator's Python app — installs nothing | [[Casio-fx-CG50-Python-Port]] |
+
+All three are tested against the same hand-worked IB answers, so they cannot
+quietly disagree with one another.
 
 ---
 
@@ -37,6 +50,8 @@ Welcome to the wiki for the **IB Chemistry Calculator**, a personal project by F
 
 - [[Project-History]] — How and why this project started, and where it's going
 - [[Web-UI]] — The Flask-based browser interface
+- [[Casio-fx-CG50-Add-in]] — The native calculator application (`ChemCalc.g3a`)
+- [[Casio-fx-CG50-Python-Port]] — The version for the calculator's Python app
 - [[Diagnostics]] — The automated test suites (IB worked problems, API contract, 36 000-check stress test)
 
 ---
